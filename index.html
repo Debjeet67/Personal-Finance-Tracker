@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Finance Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>💰 Personal Finance Tracker</h1>
+
+    <!-- Balance -->
+    <div class="balance">
+      <h2>Balance: <span id="balance">₹0</span></h2>
+    </div>
+
+    <!-- Budget Goal -->
+    <div class="budget-goal">
+      <input type="number" id="goal" placeholder="Set Monthly Budget Goal (₹)">
+      <button onclick="setGoal()">Set Goal</button>
+      <p id="goal-status">No goal set</p>
+      <div class="progress-bar">
+        <div id="progress"></div>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form id="transaction-form">
+      <input type="text" id="text" placeholder="Enter description..." required>
+      <input type="number" id="amount" placeholder="Enter amount (negative = expense)" required>
+      <button type="submit">Add Transaction</button>
+    </form>
+
+    <!-- Summary -->
+    <div class="summary">
+      <div>
+        <h3>Income</h3>
+        <p id="income">₹0</p>
+      </div>
+      <div>
+        <h3>Expense</h3>
+        <p id="expense">₹0</p>
+      </div>
+    </div>
+
+    <!-- History -->
+    <h3>History</h3>
+    <ul id="transaction-list" class="list"></ul>
+
+    <!-- Chart -->
+    <h3>Spending Overview</h3>
+    <canvas id="financeChart"></canvas>
+
+    <!-- Export Button -->
+    <button onclick="exportCSV()" class="export-btn">📥 Export Transactions</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
